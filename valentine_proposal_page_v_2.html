@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Valentine 💖</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#ffc1d9,#ffd6e8,#ffe6f2);
+    }
+
+    .page{
+      background:#fff5fa;
+      max-width:420px;
+      width:90%;
+      padding:25px 20px 30px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(255,105,180,0.3);
+      display:none;
+    }
+
+    .active{display:block;}
+
+    h1{
+      font-family:'Pacifico',cursive;
+      color:#ff4f9a;
+      margin-bottom:10px;
+    }
+
+    p{
+      color:#555;
+      margin-bottom:15px;
+    }
+
+    .img-box{
+      width:100%;
+      max-width:280px;
+      margin:15px auto;
+      border-radius:15px;
+      overflow:hidden;
+    }
+
+    .img-box img{
+      width:100%;
+      display:block;
+    }
+
+    button{
+      border:none;
+      padding:10px 25px;
+      border-radius:25px;
+      font-size:1rem;
+      cursor:pointer;
+      margin:5px;
+      transition:0.3s;
+    }
+
+    .mainBtn{
+      background:linear-gradient(135deg,#ff5fa2,#ff85c1);
+      color:#fff;
+      box-shadow:0 5px 15px rgba(255,95,162,0.4);
+    }
+
+    .mainBtn:hover{
+      transform:scale(1.07);
+    }
+
+    .noBtn{
+      background:#ffe3ef;
+      color:#ff4f9a;
+      border:1px solid #ffb6d5;
+      position:relative;
+    }
+
+    .celebrate{
+      font-size:50px;
+      margin-bottom:10px;
+      animation:beat 1s infinite;
+    }
+
+    @keyframes beat{
+      0%,100%{transform:scale(1);} 
+      50%{transform:scale(1.2);} 
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE 1 : WELCOME -->
+<div class="page active" id="page1">
+
+  <h1>Welcome, My Love! 💕</h1>
+  <p>Are you ready for a special moment?</p>
+
+  <div class="img-box">
+    <!-- Replace with your welcome image -->
+    <img src="welcome.png" alt="Welcome Image">
+  </div>
+
+  <button class="mainBtn" onclick="goToPage(2)">Next ➡️</button>
+</div>
+
+
+<!-- PAGE 2 : PROPOSAL -->
+<div class="page" id="page2">
+
+  <h1>Will You Be My Valentine? 💗</h1>
+  <p>Will you be with me forever?</p>
+
+  <div class="img-box">
+    <!-- Replace with your proposal image -->
+    <img src="proposal.png" alt="Proposal Image">
+  </div>
+
+  <button class="mainBtn" id="yesBtn">Yes 💞</button>
+  <button class="noBtn" id="noBtn">No 🙈</button>
+</div>
+
+
+<!-- PAGE 3 : SHE SAID YES -->
+<div class="page" id="page3">
+
+  <div class="celebrate">💖💖💖</div>
+
+  <h1>She Said Yes! 🥰</h1>
+  <p>Yay! I Love You So Much! 💕</p>
+
+  <div class="img-box">
+    <!-- Replace with your celebration image -->
+    <img src="yes.png" alt="Celebration Image">
+  </div>
+
+  <button class="mainBtn" onclick="goToPage(1)">Close 💗</button>
+</div>
+
+
+<script>
+
+const pages = document.querySelectorAll('.page');
+
+function goToPage(num){
+  pages.forEach(p => p.classList.remove('active'));
+  document.getElementById('page'+num).classList.add('active');
+}
+
+// Yes Button
+document.getElementById('yesBtn').addEventListener('click',()=>{
+  goToPage(3);
+});
+
+// No Button runs away 😄
+document.getElementById('noBtn').addEventListener('mouseover',()=>{
+  const x = Math.random()*200-100;
+  const y = Math.random()*200-100;
+  document.getElementById('noBtn').style.transform=`translate(${x}px,${y}px)`;
+});
+
+</script>
+
+</body>
+</html>
